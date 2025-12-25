@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>写真メッセージ送信</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Firebase Storage と Firestore</p>
+        <h1>写真とメッセージを送信</h1>
+        <!-- <p class="lead">
+          写真と短いメッセージを送信します。画像はStorageへ、メタ情報は
+          Firestoreへ保存されます。
+        </p> -->
+      </header>
+
+      <section class="panel">
+        <form id="upload-form" class="card form" novalidate>
+          <div class="field">
+            <label class="label" for="photo">写真</label>
+            <input
+              id="photo"
+              name="photo"
+              type="file"
+              accept="image/*"
+              class="file-input"
+              required
+            />
+            <p class="file-sub">PNG / JPG / HEIC に対応</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="message">メッセージ（任意）</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              maxlength="280"
+              placeholder="写真についてのメッセージを入力してください..."
+            ></textarea>
+            <div class="meta-row">
+              <span class="meta" id="char-count">0 / 280</span>
+            </div>
+          </div>
+
+          <button id="submit-btn" class="cta" type="submit" disabled>
+            送信
+          </button>
+        </form>
+
+        <aside class="card preview">
+          <div class="preview-frame">
+            <img id="preview-img" alt="選択した画像のプレビュー" />
+            <div id="preview-placeholder" class="preview-placeholder">
+              プレビューがここに表示されます。
+            </div>
+          </div>
+          <div class="preview-meta">
+            <p class="preview-title" id="file-name">未選択</p>
+            <p class="preview-detail" id="file-meta">写真を選択してください。</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="status card">
+        <div class="progress">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p id="status-text" class="status-text">準備完了。</p>
+        <div id="result" class="result"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
